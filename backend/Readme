@@ -1,0 +1,195 @@
+Docker ps
+docker images
+Docker build -t my-app .
+docker run -p 8000:8000 8022160687ffd(img ID)
+docker run -p 8000:8000 -d
+docker network create my-network -> to create a network(purpose:to communicate frontend and backend)
+
+http://localhost:8000/docs-to get Swagger UI
+
+
+# backend
+ cd backend
+ docker build -t my-ml-model .
+ docker network create my-network
+ docker images
+ ***** copy the images ID
+ docker run -d --network my-network --name model-api -p 8000:8000
+ http://localhost:8000/docs
+ cd ..
+
+
+ # frontend
+ code ..
+ cd frontend
+
+ docker build -t my-frontend-model .
+ docker images
+ **copy images id
+ docker run --network my-network -d -p 8501:8501 <images-ID>
+ docker network create my-ml-mode 
+ docker network ls
+
+ # Commands to push the images to Docker
+ docker login
+ docker tag my-ml-model:latest aishh123/docker-image:v1.0
+ docker images
+ docker push aishh123/docker-image:v1.o
+
+
+ # cloud computing
+ means:using computing resourcess such as servers,storage,databases,networking,and applications over the internet instead of maitaining everything on your own physical computers or servers.
+
+ # types of cloud
+  1) public cloud:
+     aws
+     azure
+     google cloud
+
+  2) private cloud
+     
+
+     # virtualization
+     # containarization
+
+     # cloud service models:
+      
+  
+  > deploying  static website on EC2   
+   # updated the server
+   sudo apt update
+   # instaling the nginx(web server)
+   sudo apt install nginx
+   # start nginx 
+   sudo Systemctl start nginx
+   sudo Systemctl enable nginx
+   # create index.html file
+   nano index.html
+   cltr+x
+   y,enter
+   #
+   sudo  MV index.html/var/www/html
+
+   # fallow
+   github
+
+   EC2(click on-LAUNCH instance->name of the machine->select)
+OS->Ubantu->instance(free tier eligible)>3---------->click on the server and connect(in black colour)->
+sudo apt updtate
+git clone url
+
+# Steps to install docker on EC2
+sudo apt install docker.io
+sudo usermod->aG docker $USER
+
+
+# create ECR repo 
+view push commomds 
+in order to push the image to ECR we need aws clI
+in google type ::install aws curl "https://awscli.amazonaws.com/aws->sudo apt install unzip 
+
+remaining two commnads 
+
+go to IAM 
+ctrate user
+give the policiyes
+create access key
+
+->aws configure 
+awsaccessley:
+awsscreatekey:
+ 
+
+# Amazon EC2 (Elastic Computer Cloud)
+ *Defination 
+ Amazon EC2 is a web service that provides resizable computer capacity (virtual services)in the cloud
+
+ # AWS IAM (identify and access Management)
+ Defination
+ AWS IAM helps you securely control access to AWS services and resources.
+ 
+ key features
+Users:Individual account with credsentials
+Groups:Collection of users with similar permissions 
+
+* IAM Best Practice 
+Fallows Principle of latest Privilege-> Give only required permisions.
+
+
+* IAM in DevOps
+Grant Jenkins/CI tools permisions to deploy apps 
+--------------------------------------------------------------------------                               |
+| virtualization                   |    Container                        |
+|* Uses virtualization             |   *Uses containarization            |
+|*required fill OS                 |   *Shares host OS kernel            |
+|*heavy                            |    *Lightweight                     |
+|*Usually slower to start          |   *Usually starts very quickly      |
+|*more resource usage              |    *Less resourse usage             |
+|*user Hypervisor                  |    *user Container rentime engine   |
+|*GBs of storge commonly involved  |    *Usually much smaller            |
+|*Strong OS-level isolation        |    *Process-level isolation         |
+|*Example-VMware,VirtualBox        |    *Example-Docker,Podman           |
+--------------------------------------------------------------------------
+
+
+containarization Digram 
+--------------------|   |----------------------|    |--------------------|
+|Container          |   |  Container           |    | Container          |
+|[APP 1]            |   |[APP 2]               |    |[APP 3]             |
+|[Lib,Dependencies, |   |  [Lib,Dependencies,  |    |[Lib,Dependencies,  |
+|Tools]             |   | Tools]               |    |Tools]              |
+|-------------------|   |----------------------|    |--------------------|  
+
+ | -----------------------------------------------------------------|              
+ |                     Docker engine                                |
+ |------------------------------------------------------------------|
+
+|-------------------------------------------------------------------|
+|                     Operating System                              |
+|-------------------------------------------------------------------|
+
+
+
+
+Amazon ECR(Elastic Container Registry)
+What is ERC?
+Amazon ERC is a fully managed Docker container image Registry provided by AWS 
+It allows us to store,manage and retrive Docker images securely.
+Think of ERC as Docker Hub,but integrated with AWS.   
+
+Amazon ECS (Elastic container service) 
+Amazon Ecs is fully managed container orchestration service provided by AWS 
+It helps to deploy ,manage and scale  Docker containers.
+
+Needs of ECS 
+*Run your docker container 
+*keep your application running 
+*restart failed container 
+*scale the number of container 
+*manage application  deployment 
+
+
+Importance ESC terminology 
+term                 Meaning 
+*Cludter             Logical grouping of ESC service and task 
+*server              Maintains the desired number of running task 
+
+
+what is EDA(Exploratory Data Analysis )
+is the process of examining ,understanding,and visualizing a dataset before traning a Machine Learning model.
+
+in simple words
+before giving data a machine Learning model, we first understand what thw data contains,whwther it has problems and what patterns are present. This process is called EDA.
+
+
+Stpes involved in EDA 
+1. load data set 
+2. understand the dataset
+3. Stasticial analysis 
+4. Check missing values 
+5. check duplicate records 
+6. Univariate analysis 
+7. bivariate analysis 
+8. Catagorical analysis
+9. correlation analysis
+10. identify outliers and prepare data  
